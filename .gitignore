@@ -1,0 +1,17 @@
+.hvigor/
+.idea/
+build/
+oh_modules/
+node_modules/
+material/
+local.properties
+sign-config.json5
+*.p12
+*.p7b
+*.cer
+*.csr
+*.jks
+*.key
+*.pem
+*.hap
+*.app
