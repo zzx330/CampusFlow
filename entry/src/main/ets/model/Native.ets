@@ -24,7 +24,7 @@ export async function photo(): Promise<Line[] | undefined> {
   const picker = new photoAccessHelper.PhotoViewPicker();
   const files = await picker.select({MIMEType:photoAccessHelper.PhotoViewMIMETypes.IMAGE_TYPE,maxSelectNumber:1});
   if (!files.photoUris.length) return undefined;
-  const file = fileIo.openSync(files.photoUris[0],fileIo.OpenMode.READ_ONLY);
+  const file: fileIo.File = await fileIo.open(files.photoUris[0],fileIo.OpenMode.READ_ONLY);
   try {
     const source = image.createImageSource(file.fd);
     try {
@@ -54,7 +54,7 @@ export async function photo(): Promise<Line[] | undefined> {
         return lines;
       } finally { await pixels.release(); }
     } finally { await source.release(); }
-  } finally { fileIo.closeSync(file); }
+  } finally { await fileIo.close(file); }
 }
 
 export async function calendarWrite(context: common.UIAbilityContext, task: Task): Promise<number> {
